@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalyticsRouteImport } from './routes/analytics'
+import { Route as EarthmapRouteImport } from './routes/earthmap'
+import { Route as EcoreportRouteImport } from './routes/ecoreport'
+import { Route as ForestwatchRouteImport } from './routes/forestwatch'
+import { Route as GlobalDataRouteImport } from './routes/global-data'
+import { Route as LensaiRouteImport } from './routes/lensai'
+import { Route as RegrowRouteImport } from './routes/regrow'
+import { Route as ResearchLibraryRouteImport } from './routes/research-library'
+import { Route as SettingsRouteImport } from './routes/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalyticsRoute = AnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EarthmapRoute = EarthmapRouteImport.update({
+  id: '/earthmap',
+  path: '/earthmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EcoreportRoute = EcoreportRouteImport.update({
+  id: '/ecoreport',
+  path: '/ecoreport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForestwatchRoute = ForestwatchRouteImport.update({
+  id: '/forestwatch',
+  path: '/forestwatch',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlobalDataRoute = GlobalDataRouteImport.update({
+  id: '/global-data',
+  path: '/global-data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LensaiRoute = LensaiRouteImport.update({
+  id: '/lensai',
+  path: '/lensai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegrowRoute = RegrowRouteImport.update({
+  id: '/regrow',
+  path: '/regrow',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchLibraryRoute = ResearchLibraryRouteImport.update({
+  id: '/research-library',
+  path: '/research-library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
+  '/earthmap': typeof EarthmapRoute
+  '/ecoreport': typeof EcoreportRoute
+  '/forestwatch': typeof ForestwatchRoute
+  '/global-data': typeof GlobalDataRoute
+  '/lensai': typeof LensaiRoute
+  '/regrow': typeof RegrowRoute
+  '/research-library': typeof ResearchLibraryRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
+  '/earthmap': typeof EarthmapRoute
+  '/ecoreport': typeof EcoreportRoute
+  '/forestwatch': typeof ForestwatchRoute
+  '/global-data': typeof GlobalDataRoute
+  '/lensai': typeof LensaiRoute
+  '/regrow': typeof RegrowRoute
+  '/research-library': typeof ResearchLibraryRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
+  '/earthmap': typeof EarthmapRoute
+  '/ecoreport': typeof EcoreportRoute
+  '/forestwatch': typeof ForestwatchRoute
+  '/global-data': typeof GlobalDataRoute
+  '/lensai': typeof LensaiRoute
+  '/regrow': typeof RegrowRoute
+  '/research-library': typeof ResearchLibraryRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/analytics'
+    | '/earthmap'
+    | '/ecoreport'
+    | '/forestwatch'
+    | '/global-data'
+    | '/lensai'
+    | '/regrow'
+    | '/research-library'
+    | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/analytics'
+    | '/earthmap'
+    | '/ecoreport'
+    | '/forestwatch'
+    | '/global-data'
+    | '/lensai'
+    | '/regrow'
+    | '/research-library'
+    | '/settings'
+  id:
+    | '__root__'
+    | '/'
+    | '/analytics'
+    | '/earthmap'
+    | '/ecoreport'
+    | '/forestwatch'
+    | '/global-data'
+    | '/lensai'
+    | '/regrow'
+    | '/research-library'
+    | '/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalyticsRoute: typeof AnalyticsRoute
+  EarthmapRoute: typeof EarthmapRoute
+  EcoreportRoute: typeof EcoreportRoute
+  ForestwatchRoute: typeof ForestwatchRoute
+  GlobalDataRoute: typeof GlobalDataRoute
+  LensaiRoute: typeof LensaiRoute
+  RegrowRoute: typeof RegrowRoute
+  ResearchLibraryRoute: typeof ResearchLibraryRoute
+  SettingsRoute: typeof SettingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analytics': {
+      id: '/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/earthmap': {
+      id: '/earthmap'
+      path: '/earthmap'
+      fullPath: '/earthmap'
+      preLoaderRoute: typeof EarthmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecoreport': {
+      id: '/ecoreport'
+      path: '/ecoreport'
+      fullPath: '/ecoreport'
+      preLoaderRoute: typeof EcoreportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forestwatch': {
+      id: '/forestwatch'
+      path: '/forestwatch'
+      fullPath: '/forestwatch'
+      preLoaderRoute: typeof ForestwatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/global-data': {
+      id: '/global-data'
+      path: '/global-data'
+      fullPath: '/global-data'
+      preLoaderRoute: typeof GlobalDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lensai': {
+      id: '/lensai'
+      path: '/lensai'
+      fullPath: '/lensai'
+      preLoaderRoute: typeof LensaiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regrow': {
+      id: '/regrow'
+      path: '/regrow'
+      fullPath: '/regrow'
+      preLoaderRoute: typeof RegrowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research-library': {
+      id: '/research-library'
+      path: '/research-library'
+      fullPath: '/research-library'
+      preLoaderRoute: typeof ResearchLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalyticsRoute: AnalyticsRoute,
+  EarthmapRoute: EarthmapRoute,
+  EcoreportRoute: EcoreportRoute,
+  ForestwatchRoute: ForestwatchRoute,
+  GlobalDataRoute: GlobalDataRoute,
+  LensaiRoute: LensaiRoute,
+  RegrowRoute: RegrowRoute,
+  ResearchLibraryRoute: ResearchLibraryRoute,
+  SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

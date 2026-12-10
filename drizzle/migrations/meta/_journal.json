@@ -8,6 +8,13 @@
       "when": 1796821572657,
       "tag": "0000_create_ecoreports_and_restoration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796876140133,
+      "tag": "0001_researcher_profiles",
+      "breakpoints": true
     }
   ]
 }

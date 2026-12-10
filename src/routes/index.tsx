@@ -1,23 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import { createFileRoute } from '@tanstack/react-router';
+import { z } from 'zod';
+import { Overview } from '@/components/forestlens/overview';
+import { environmentOptions, communityOptions } from '@/lib/queries';
+import { Loading, RouteProblem } from '@/components/forestlens/primitives';
+import { pageHead } from '@/lib/route-meta';
+export const Route = createFileRoute('/')({
+ 
+ loaderDeps: ({search}) => ({country:search.country,window:search.window}),
+ loader: async ({context,deps}) => { await Promise.all([context.queryClient.ensureQueryData(environmentOptions(deps.country,deps.window)),context.queryClient.ensureQueryData(communityOptions())]); },
+ head: () => pageHead('Overview', 'See the forest. Detect the change. Protect the future. Malaysia-first environmental intelligence.'),
+ pendingComponent: Loading, errorComponent: RouteProblem, notFoundComponent: RouteProblem,
+ component: () => <Overview/>,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

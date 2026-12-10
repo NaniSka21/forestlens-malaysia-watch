@@ -69,6 +69,34 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          avatar_url: string
+          bio: string
+          display_name: string
+          id: string
+          organisation: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string
+          bio?: string
+          display_name?: string
+          id: string
+          organisation?: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string
+          bio?: string
+          display_name?: string
+          id?: string
+          organisation?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       restoration_projects: {
         Row: {
           area_ha: number | null
