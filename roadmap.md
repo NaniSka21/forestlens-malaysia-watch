@@ -8,3 +8,6 @@
 - [ ] Finish interactive map, all-page navigation, CSV, submission, sign-in, profile, AI and mobile checks; publish. Blocked by available credits.
 - [ ] GFW alerts, protected-area boundaries and 10 m spectral analysis wait for provider credentials and applicable terms.
 - [x] Add saved personal researcher profiles with organisation, biography and photo link.
+
+- [x] Refresh the workspace with a playful green visual system and graphical overview; verify desktop and small-screen exploration.
+- [ ] Resolve which API-key action is intended; managed key deletion is unavailable. Awaiting clarification.

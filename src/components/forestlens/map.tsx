@@ -15,7 +15,7 @@ export function ForestMap({ country = 'MYS', observations = [], height = 370, sa
       const bbox = COUNTRY_BY_ISO3[country]?.bbox;
       if (bbox) map.fitBounds([[bbox[1], bbox[0]], [bbox[3],bbox[2]]], { padding: [18,18] }); else map.setView([12, 25], 2);
       // EOX tms endpoint is Web Mercator; WMTS WGS84 tiles are not interchangeable.
-      const tile = satellite ? L.tileLayer(`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${satelliteYear ?? '2025'}/default/WGS84/{z}/{y}/{x}.jpg`, { maxZoom: 16, attribution: '© EOX · Copernicus Sentinel-2 · CC BY-NC-SA' }) : L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '© OpenStreetMap © CARTO', maxZoom: 19 });
+      const tile = satellite ? L.tileLayer(`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${satelliteYear ?? '2025'}/default/WGS84/{z}/{y}/{x}.jpg`, { maxZoom: 16, attribution: '© EOX · Copernicus Sentinel-2 · CC BY-NC-SA' }) : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19 });
       tile.on('tileerror', () => { if (!gone) setFailed(true); }); tile.addTo(map);
       const style = getComputedStyle(element.current); const primary = style.getPropertyValue('--primary').trim(); const fire = style.getPropertyValue('--fire').trim();
       if (country === 'MYS') for (const state of malaysiaStates) L.polygon(state.polys.map(p => p.map(r => r.map(pt => [pt[1] ?? 0, pt[0] ?? 0] as [number, number]))), { color: primary, weight: 1, fillOpacity: 0.045, opacity: 0.55 }).bindTooltip(state.name).addTo(map);

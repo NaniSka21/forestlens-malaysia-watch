@@ -32,5 +32,7 @@ use the editor.
 ## ForestLens architecture
 - Keep each workspace section in its own TanStack route; shared navigation wraps the root Outlet so links remain independently addressable.
 - Environmental reads live in environment.functions.ts and environment.server.ts; query keys include country and window, and provider failures return explicit unavailable status instead of fabricated values.
-- Dynamically import Leaflet inside effects; use EPSG4326 for EOX WGS84 mosaics and Web Mercator for CARTO tiles to preserve tile alignment.
+- Dynamically import Leaflet inside effects; use EPSG4326 for EOX WGS84 mosaics and Web Mercator for public OpenStreetMap tiles to preserve alignment without a keyed basemap.
 - Community writes validate server-side and force unverified/self_reported status; researcher profile and AI functions use requireSupabaseAuth to protect private data and inference.
+- Keep the decorative forest landscape separate from geographic evidence; its SVG uses shared semantic tokens and represents no measured environmental data.
+- Start the workspace in the light green theme with a matching server-rendered document, retaining the dark-mode toggle to avoid a theme flash.
