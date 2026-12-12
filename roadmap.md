@@ -10,4 +10,4 @@
 - [x] Add saved personal researcher profiles with organisation, biography and photo link.
 
 - [x] Refresh the workspace with a playful green visual system and graphical overview; verify desktop and small-screen exploration.
-- [ ] Resolve which API-key action is intended; managed key deletion is unavailable. Awaiting clarification.
+- [x] Resolve the API-key decision: keep the Lovable-managed key unchanged and retain AI reports.
