@@ -11,3 +11,9 @@
 
 - [x] Refresh the workspace with a playful green visual system and graphical overview; verify desktop and small-screen exploration.
 - [x] Resolve the API-key decision: keep the Lovable-managed key unchanged and retain AI reports.
+
+# AfterMath integration
+- [ ] Add recovery records, append-only timelines, evidence attachments, saved cases and public discussions with protected writes.
+- [ ] Build unified cinematic entry, recovery map/dashboard, case explorer, reporting, evidence centre and methodology.
+- [ ] Verify calculation rules, signed-in workflow, public navigation, live updates and small screens.
+- [ ] Load real sample cases and focus area; waiting for the user's source records.

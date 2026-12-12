@@ -15,6 +15,20 @@
       "when": 1796876140133,
       "tag": "0001_researcher_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797097472815,
+      "tag": "0002_aftermath_recovery_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797097510028,
+      "tag": "0003_recovery_evidence_access",
+      "breakpoints": true
     }
   ]
 }

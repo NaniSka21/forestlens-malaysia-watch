@@ -1,0 +1,3 @@
+CREATE POLICY recovery_upload_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='recovery-evidence' AND (storage.foldername(name))[1]=(select auth.uid())::text);
+CREATE POLICY recovery_upload_anon_read ON storage.objects FOR SELECT TO anon USING(bucket_id='recovery-evidence' AND EXISTS(SELECT 1 FROM public.recovery_events e WHERE name=ANY(e.attachments)));
+CREATE POLICY recovery_upload_user_read ON storage.objects FOR SELECT TO authenticated USING(bucket_id='recovery-evidence' AND ((storage.foldername(name))[1]=(select auth.uid())::text OR EXISTS(SELECT 1 FROM public.recovery_events e WHERE name=ANY(e.attachments))));

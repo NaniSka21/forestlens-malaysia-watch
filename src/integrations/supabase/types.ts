@@ -97,6 +97,215 @@ export type Database = {
         }
         Relationships: []
       }
+      recovery_bookmarks: {
+        Row: {
+          case_id: string
+          created_at: string
+          owner_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          case_id: string
+          created_at?: string
+          owner_id: string
+        }
+        Update: {
+          case_id?: string
+          created_at?: string
+          owner_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recovery_bookmarks_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "recovery_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recovery_cases: {
+        Row: {
+          category: string
+          country: string
+          created_at: string
+          description: string
+          district: string
+          id: string
+          incident: string
+          latitude: number
+          longitude: number
+          organisation: string | null
+          organisation_source: string | null
+          owner_id: string
+          state: string
+          status: string
+          title: string
+          updated_at: string
+          verification: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          country?: string
+          created_at?: string
+          description: string
+          district?: string
+          id?: string
+          incident: string
+          latitude: number
+          longitude: number
+          organisation?: string | null
+          organisation_source?: string | null
+          owner_id: string
+          state: string
+          status?: string
+          title: string
+          updated_at?: string
+          verification?: string
+        }
+        Update: {
+          category?: string
+          country?: string
+          created_at?: string
+          description?: string
+          district?: string
+          id?: string
+          incident?: string
+          latitude?: number
+          longitude?: number
+          organisation?: string | null
+          organisation_source?: string | null
+          owner_id?: string
+          state?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          verification?: string
+        }
+        Relationships: []
+      }
+      recovery_comments: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          discussion_id: string
+          display_name: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          discussion_id: string
+          display_name: string
+          id?: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          discussion_id?: string
+          display_name?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recovery_comments_discussion_id_fkey"
+            columns: ["discussion_id"]
+            isOneToOne: false
+            referencedRelation: "recovery_discussions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recovery_discussions: {
+        Row: {
+          author_id: string
+          body: string
+          country: string
+          created_at: string
+          display_name: string
+          id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          body: string
+          country?: string
+          created_at?: string
+          display_name: string
+          id?: string
+          title: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          country?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      recovery_events: {
+        Row: {
+          attachments: string[]
+          author_id: string
+          body: string
+          case_id: string
+          classification: string
+          created_at: string
+          id: string
+          kind: string
+          published_at: string
+          source_name: string | null
+          source_url: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          attachments?: string[]
+          author_id: string
+          body: string
+          case_id: string
+          classification?: string
+          created_at?: string
+          id?: string
+          kind: string
+          published_at?: string
+          source_name?: string | null
+          source_url?: string | null
+          title: string
+        }
+        Update: {
+          attachments?: string[]
+          author_id?: string
+          body?: string
+          case_id?: string
+          classification?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          published_at?: string
+          source_name?: string | null
+          source_url?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recovery_events_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "recovery_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       restoration_projects: {
         Row: {
           area_ha: number | null
