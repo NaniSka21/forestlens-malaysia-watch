@@ -1,0 +1,4 @@
+ALTER TABLE public.recovery_cases ADD COLUMN original_source_url text, ADD COLUMN original_source_name text, ADD COLUMN source_date date, ADD COLUMN incident_date date, ADD COLUMN location_source_url text, ADD COLUMN coordinate_precision text, ADD COLUMN evidence_classification text, ADD COLUMN information_gap text;
+ALTER TABLE public.recovery_events ADD COLUMN evidence_classification text;
+COMMENT ON COLUMN public.recovery_events.evidence_classification IS 'Source provenance only; does not override independent verification classification.';
+COMMENT ON COLUMN public.recovery_cases.coordinate_precision IS 'Location provenance; approximate campus points are not entrances or measured damage locations.';

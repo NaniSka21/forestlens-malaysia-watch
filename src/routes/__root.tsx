@@ -76,7 +76,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  validateSearch: z.object({ country: z.string().default("MYS").catch("MYS"), q: z.string().optional(), window: z.string().default("7d").catch("7d") }),
+  validateSearch: z.object({ country: z.string().default("MYS").catch("MYS"), q: z.string().optional(), recoveryState:z.string().optional(), recoveryStatus:z.string().optional(), recoveryCategory:z.string().optional(), recoveryVerification:z.string().optional(), recoveryFrom:z.string().optional(), recoveryTo:z.string().optional(), window: z.string().default("7d").catch("7d") }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or

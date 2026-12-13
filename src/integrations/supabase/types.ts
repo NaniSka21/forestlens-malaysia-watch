@@ -127,17 +127,25 @@ export type Database = {
       recovery_cases: {
         Row: {
           category: string
+          coordinate_precision: string | null
           country: string
           created_at: string
           description: string
           district: string
+          evidence_classification: string | null
           id: string
           incident: string
+          incident_date: string | null
+          information_gap: string | null
           latitude: number
+          location_source_url: string | null
           longitude: number
           organisation: string | null
           organisation_source: string | null
+          original_source_name: string | null
+          original_source_url: string | null
           owner_id: string
+          source_date: string | null
           state: string
           status: string
           title: string
@@ -147,17 +155,25 @@ export type Database = {
         ComputedFields: never
         Insert: {
           category: string
+          coordinate_precision?: string | null
           country?: string
           created_at?: string
           description: string
           district?: string
+          evidence_classification?: string | null
           id?: string
           incident: string
+          incident_date?: string | null
+          information_gap?: string | null
           latitude: number
+          location_source_url?: string | null
           longitude: number
           organisation?: string | null
           organisation_source?: string | null
+          original_source_name?: string | null
+          original_source_url?: string | null
           owner_id: string
+          source_date?: string | null
           state: string
           status?: string
           title: string
@@ -166,17 +182,25 @@ export type Database = {
         }
         Update: {
           category?: string
+          coordinate_precision?: string | null
           country?: string
           created_at?: string
           description?: string
           district?: string
+          evidence_classification?: string | null
           id?: string
           incident?: string
+          incident_date?: string | null
+          information_gap?: string | null
           latitude?: number
+          location_source_url?: string | null
           longitude?: number
           organisation?: string | null
           organisation_source?: string | null
+          original_source_name?: string | null
+          original_source_url?: string | null
           owner_id?: string
+          source_date?: string | null
           state?: string
           status?: string
           title?: string
@@ -260,6 +284,7 @@ export type Database = {
           case_id: string
           classification: string
           created_at: string
+          evidence_classification: string | null
           id: string
           kind: string
           published_at: string
@@ -275,6 +300,7 @@ export type Database = {
           case_id: string
           classification?: string
           created_at?: string
+          evidence_classification?: string | null
           id?: string
           kind: string
           published_at?: string
@@ -289,6 +315,7 @@ export type Database = {
           case_id?: string
           classification?: string
           created_at?: string
+          evidence_classification?: string | null
           id?: string
           kind?: string
           published_at?: string

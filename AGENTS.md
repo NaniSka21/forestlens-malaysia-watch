@@ -36,3 +36,7 @@ use the editor.
 - Community writes validate server-side and force unverified/self_reported status; researcher profile and AI functions use requireSupabaseAuth to protect private data and inference.
 - Keep the decorative forest landscape separate from geographic evidence; its SVG uses shared semantic tokens and represents no measured environmental data.
 - Start the workspace in the light green theme with a matching server-rendered document, retaining the dark-mode toggle to avoid a theme flash.
+
+- AfterMath routes share the ForestLens shell and recovery query; pilot provenance stays in Cloud case/event fields so historical sources remain inspectable.
+- Recovery currency uses source publication dates, never import timestamps; source classifications do not establish independently verified completion.
+- Pilot rows use the reserved zero UUID as an editorial identifier, not a real account; approximate OSM campus points never imply entrances or measured damage footprints.

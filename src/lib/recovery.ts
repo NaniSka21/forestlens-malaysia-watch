@@ -10,7 +10,7 @@ export const caseSchema = z.object({title:z.string().trim().min(5).max(160),desc
 export const eventSchema = z.object({case_id:z.string().uuid(),kind:z.enum(['assessment','plan','progress','completion']),title:z.string().trim().min(3).max(160),body:z.string().trim().min(10).max(5000),source_url:https,source_name:z.string().trim().max(160),published_at:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v=>v<=new Date().toISOString().slice(0,10),'Date cannot be in the future'),attachments:z.array(z.string().max(300)).max(5)}).refine(v=>!!v.source_url || v.attachments.length>0,'Add a source link or attachment');
 export function gapIndex(c:RecoveryCase, events:RecoveryEvent[], now=new Date()) {
  const evidence=events.filter(e=>e.case_id===c.id && (e.source_url || e.attachments.length>0 || e.classification==='independently_verified'));
- const latest=evidence.reduce((date,e)=>e.created_at>date?e.created_at:date,c.created_at);
+ const latest=evidence.reduce((date,e)=>e.published_at>date?e.published_at:date,c.source_date??c.created_at.slice(0,10));
  const days=Math.max(0,Math.floor((now.getTime()-new Date(latest).getTime())/86400000));
  const verified=c.verification==='independently_verified' && c.status==='independently_verified_completed';
  const parts={currency:Math.min(30,Math.floor(days/60*30)),assessment:evidence.some(e=>e.kind==='assessment')?0:20,plan:evidence.some(e=>e.kind==='plan')?0:20,progress:evidence.some(e=>e.kind==='progress'||e.kind==='completion')?0:20,verification:verified?0:10};

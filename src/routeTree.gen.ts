@@ -10,24 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AftermathRouteImport } from './routes/aftermath'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
+import { Route as DiscussionRouteImport } from './routes/discussion'
 import { Route as EarthmapRouteImport } from './routes/earthmap'
 import { Route as EcoreportRouteImport } from './routes/ecoreport'
+import { Route as EvidenceCentreRouteImport } from './routes/evidence-centre'
 import { Route as ForestwatchRouteImport } from './routes/forestwatch'
 import { Route as GlobalDataRouteImport } from './routes/global-data'
 import { Route as LensaiRouteImport } from './routes/lensai'
+import { Route as RecoveryCasesRouteImport } from './routes/recovery-cases'
+import { Route as RecoveryMethodologyRouteImport } from './routes/recovery-methodology'
 import { Route as RegrowRouteImport } from './routes/regrow'
 import { Route as ResearchLibraryRouteImport } from './routes/research-library'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SubmitRecoveryRouteImport } from './routes/submit-recovery'
+import { Route as RecoveryCaseCaseIdRouteImport } from './routes/recovery-case.$caseId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AftermathRoute = AftermathRouteImport.update({
+  id: '/aftermath',
+  path: '/aftermath',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AnalyticsRoute = AnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiscussionRoute = DiscussionRouteImport.update({
+  id: '/discussion',
+  path: '/discussion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EarthmapRoute = EarthmapRouteImport.update({
@@ -38,6 +55,11 @@ const EarthmapRoute = EarthmapRouteImport.update({
 const EcoreportRoute = EcoreportRouteImport.update({
   id: '/ecoreport',
   path: '/ecoreport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvidenceCentreRoute = EvidenceCentreRouteImport.update({
+  id: '/evidence-centre',
+  path: '/evidence-centre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForestwatchRoute = ForestwatchRouteImport.update({
@@ -55,6 +77,16 @@ const LensaiRoute = LensaiRouteImport.update({
   path: '/lensai',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecoveryCasesRoute = RecoveryCasesRouteImport.update({
+  id: '/recovery-cases',
+  path: '/recovery-cases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecoveryMethodologyRoute = RecoveryMethodologyRouteImport.update({
+  id: '/recovery-methodology',
+  path: '/recovery-methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegrowRoute = RegrowRouteImport.update({
   id: '/regrow',
   path: '/regrow',
@@ -70,94 +102,153 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubmitRecoveryRoute = SubmitRecoveryRouteImport.update({
+  id: '/submit-recovery',
+  path: '/submit-recovery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecoveryCaseCaseIdRoute = RecoveryCaseCaseIdRouteImport.update({
+  id: '/recovery-case/$caseId',
+  path: '/recovery-case/$caseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aftermath': typeof AftermathRoute
   '/analytics': typeof AnalyticsRoute
+  '/discussion': typeof DiscussionRoute
   '/earthmap': typeof EarthmapRoute
   '/ecoreport': typeof EcoreportRoute
+  '/evidence-centre': typeof EvidenceCentreRoute
   '/forestwatch': typeof ForestwatchRoute
   '/global-data': typeof GlobalDataRoute
   '/lensai': typeof LensaiRoute
+  '/recovery-cases': typeof RecoveryCasesRoute
+  '/recovery-methodology': typeof RecoveryMethodologyRoute
   '/regrow': typeof RegrowRoute
   '/research-library': typeof ResearchLibraryRoute
   '/settings': typeof SettingsRoute
+  '/submit-recovery': typeof SubmitRecoveryRoute
+  '/recovery-case/$caseId': typeof RecoveryCaseCaseIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aftermath': typeof AftermathRoute
   '/analytics': typeof AnalyticsRoute
+  '/discussion': typeof DiscussionRoute
   '/earthmap': typeof EarthmapRoute
   '/ecoreport': typeof EcoreportRoute
+  '/evidence-centre': typeof EvidenceCentreRoute
   '/forestwatch': typeof ForestwatchRoute
   '/global-data': typeof GlobalDataRoute
   '/lensai': typeof LensaiRoute
+  '/recovery-cases': typeof RecoveryCasesRoute
+  '/recovery-methodology': typeof RecoveryMethodologyRoute
   '/regrow': typeof RegrowRoute
   '/research-library': typeof ResearchLibraryRoute
   '/settings': typeof SettingsRoute
+  '/submit-recovery': typeof SubmitRecoveryRoute
+  '/recovery-case/$caseId': typeof RecoveryCaseCaseIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aftermath': typeof AftermathRoute
   '/analytics': typeof AnalyticsRoute
+  '/discussion': typeof DiscussionRoute
   '/earthmap': typeof EarthmapRoute
   '/ecoreport': typeof EcoreportRoute
+  '/evidence-centre': typeof EvidenceCentreRoute
   '/forestwatch': typeof ForestwatchRoute
   '/global-data': typeof GlobalDataRoute
   '/lensai': typeof LensaiRoute
+  '/recovery-cases': typeof RecoveryCasesRoute
+  '/recovery-methodology': typeof RecoveryMethodologyRoute
   '/regrow': typeof RegrowRoute
   '/research-library': typeof ResearchLibraryRoute
   '/settings': typeof SettingsRoute
+  '/submit-recovery': typeof SubmitRecoveryRoute
+  '/recovery-case/$caseId': typeof RecoveryCaseCaseIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/aftermath'
     | '/analytics'
+    | '/discussion'
     | '/earthmap'
     | '/ecoreport'
+    | '/evidence-centre'
     | '/forestwatch'
     | '/global-data'
     | '/lensai'
+    | '/recovery-cases'
+    | '/recovery-methodology'
     | '/regrow'
     | '/research-library'
     | '/settings'
+    | '/submit-recovery'
+    | '/recovery-case/$caseId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/aftermath'
     | '/analytics'
+    | '/discussion'
     | '/earthmap'
     | '/ecoreport'
+    | '/evidence-centre'
     | '/forestwatch'
     | '/global-data'
     | '/lensai'
+    | '/recovery-cases'
+    | '/recovery-methodology'
     | '/regrow'
     | '/research-library'
     | '/settings'
+    | '/submit-recovery'
+    | '/recovery-case/$caseId'
   id:
     | '__root__'
     | '/'
+    | '/aftermath'
     | '/analytics'
+    | '/discussion'
     | '/earthmap'
     | '/ecoreport'
+    | '/evidence-centre'
     | '/forestwatch'
     | '/global-data'
     | '/lensai'
+    | '/recovery-cases'
+    | '/recovery-methodology'
     | '/regrow'
     | '/research-library'
     | '/settings'
+    | '/submit-recovery'
+    | '/recovery-case/$caseId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AftermathRoute: typeof AftermathRoute
   AnalyticsRoute: typeof AnalyticsRoute
+  DiscussionRoute: typeof DiscussionRoute
   EarthmapRoute: typeof EarthmapRoute
   EcoreportRoute: typeof EcoreportRoute
+  EvidenceCentreRoute: typeof EvidenceCentreRoute
   ForestwatchRoute: typeof ForestwatchRoute
   GlobalDataRoute: typeof GlobalDataRoute
   LensaiRoute: typeof LensaiRoute
+  RecoveryCasesRoute: typeof RecoveryCasesRoute
+  RecoveryMethodologyRoute: typeof RecoveryMethodologyRoute
   RegrowRoute: typeof RegrowRoute
   ResearchLibraryRoute: typeof ResearchLibraryRoute
   SettingsRoute: typeof SettingsRoute
+  SubmitRecoveryRoute: typeof SubmitRecoveryRoute
+  RecoveryCaseCaseIdRoute: typeof RecoveryCaseCaseIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -169,11 +260,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aftermath': {
+      id: '/aftermath'
+      path: '/aftermath'
+      fullPath: '/aftermath'
+      preLoaderRoute: typeof AftermathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/analytics': {
       id: '/analytics'
       path: '/analytics'
       fullPath: '/analytics'
       preLoaderRoute: typeof AnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/discussion': {
+      id: '/discussion'
+      path: '/discussion'
+      fullPath: '/discussion'
+      preLoaderRoute: typeof DiscussionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/earthmap': {
@@ -188,6 +293,13 @@ declare module '@tanstack/react-router' {
       path: '/ecoreport'
       fullPath: '/ecoreport'
       preLoaderRoute: typeof EcoreportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evidence-centre': {
+      id: '/evidence-centre'
+      path: '/evidence-centre'
+      fullPath: '/evidence-centre'
+      preLoaderRoute: typeof EvidenceCentreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forestwatch': {
@@ -211,6 +323,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LensaiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/recovery-cases': {
+      id: '/recovery-cases'
+      path: '/recovery-cases'
+      fullPath: '/recovery-cases'
+      preLoaderRoute: typeof RecoveryCasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recovery-methodology': {
+      id: '/recovery-methodology'
+      path: '/recovery-methodology'
+      fullPath: '/recovery-methodology'
+      preLoaderRoute: typeof RecoveryMethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/regrow': {
       id: '/regrow'
       path: '/regrow'
@@ -232,20 +358,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/submit-recovery': {
+      id: '/submit-recovery'
+      path: '/submit-recovery'
+      fullPath: '/submit-recovery'
+      preLoaderRoute: typeof SubmitRecoveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recovery-case/$caseId': {
+      id: '/recovery-case/$caseId'
+      path: '/recovery-case/$caseId'
+      fullPath: '/recovery-case/$caseId'
+      preLoaderRoute: typeof RecoveryCaseCaseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AftermathRoute: AftermathRoute,
   AnalyticsRoute: AnalyticsRoute,
+  DiscussionRoute: DiscussionRoute,
   EarthmapRoute: EarthmapRoute,
   EcoreportRoute: EcoreportRoute,
+  EvidenceCentreRoute: EvidenceCentreRoute,
   ForestwatchRoute: ForestwatchRoute,
   GlobalDataRoute: GlobalDataRoute,
   LensaiRoute: LensaiRoute,
+  RecoveryCasesRoute: RecoveryCasesRoute,
+  RecoveryMethodologyRoute: RecoveryMethodologyRoute,
   RegrowRoute: RegrowRoute,
   ResearchLibraryRoute: ResearchLibraryRoute,
   SettingsRoute: SettingsRoute,
+  SubmitRecoveryRoute: SubmitRecoveryRoute,
+  RecoveryCaseCaseIdRoute: RecoveryCaseCaseIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
